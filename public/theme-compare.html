@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theme Compare — Option B vs C</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Noto Sans Thai', sans-serif; background: #1a1a1a; }
+
+    .wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+
+    /* ─── OPTION B — Cool Slate ─── */
+    .option-b {
+      --bg:        #F8F9FA;
+      --card:      #FFFFFF;
+      --text:      #0F172A;
+      --sub:       #64748B;
+      --border:    #E2E8F0;
+      --accent:    #FF6B2B;
+      --accent-bg: #FFF4EF;
+      --badge-bg:  #E0E7FF;
+      --badge-txt: #3730A3;
+      background: var(--bg);
+    }
+
+    /* ─── OPTION C — Pure White Ink ─── */
+    .option-c {
+      --bg:        #FFFFFF;
+      --card:      #F7F7F7;
+      --text:      #111111;
+      --sub:       #777777;
+      --border:    #EBEBEB;
+      --accent:    #FF6B2B;
+      --accent-bg: #FFF4EF;
+      --badge-bg:  #F0F0F0;
+      --badge-txt: #444444;
+      background: var(--bg);
+      border-left: 2px solid #333;
+    }
+
+    /* ─── SHARED STYLES ─── */
+    .panel {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .label-tag {
+      font-family: 'Prompt', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-bg);
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+
+    .panel-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--sub);
+    }
+    .nav-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-family: 'Noto Sans Thai', sans-serif;
+      cursor: pointer;
+    }
+
+    /* Stat cards */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .stat-val {
+      font-family: 'Prompt', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .stat-label { font-size: 12px; color: var(--sub); margin-top: 2px; }
+    .stat-card.accent-card {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .stat-card.accent-card .stat-val,
+    .stat-card.accent-card .stat-label { color: #fff; }
+
+    /* Client list card */
+    .list-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .list-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .view-all { font-size: 12px; color: var(--accent); cursor: pointer; }
+    .list-row {
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .list-row:last-child { border-bottom: none; }
+    .avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--accent-bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; color: var(--accent);
+      flex-shrink: 0;
+    }
+    .client-name { font-size: 13px; font-weight: 600; color: var(--text); }
+    .client-sub  { font-size: 11px; color: var(--sub); margin-top: 1px; }
+    .badge {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-txt);
+    }
+    .badge.green {
+      background: #DCFCE7;
+      color: #166534;
+    }
+    .badge.orange {
+      background: #FFF4EF;
+      color: #C2410C;
+    }
+
+    /* Workout card */
+    .workout-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .workout-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .workout-sub { font-size: 12px; color: var(--sub); margin-bottom: 14px; }
+    .exercise-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .exercise-row:last-of-type { border-bottom: none; }
+    .ex-num {
+      width: 24px; height: 24px;
+      border-radius: 6px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .ex-name { font-size: 13px; font-weight: 600; color: var(--text); }
+    .ex-detail { font-size: 11px; color: var(--sub); }
+    .ex-sets { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--accent); }
+    .cta-btn {
+      width: 100%;
+      margin-top: 14px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Noto Sans Thai', sans-serif;
+      cursor: pointer;
+    }
+
+    /* Bottom nav mock */
+    .bottom-nav {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px 8px;
+      display: flex;
+      justify-content: space-around;
+    }
+    .nav-item {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 3px;
+      font-size: 10px;
+      color: var(--sub);
+      cursor: pointer;
+    }
+    .nav-item.active { color: var(--accent); }
+    .nav-icon { font-size: 18px; }
+
+    /* color swatches */
+    .swatches {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .swatch {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .swatch-box {
+      width: 40px; height: 40px; border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .swatch-name { font-size: 9px; color: var(--sub); text-align: center; }
+
+    @media (max-width: 700px) {
+      .wrapper { grid-template-columns: 1fr; }
+      .option-c { border-left: none; border-top: 2px solid #333; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- ═══ OPTION B ═══ -->
+  <div class="option-b panel">
+    <div>
+      <div class="label-tag">Option B</div>
+      <div class="panel-title">Cool Slate</div>
+      <p style="font-size:12px; color:var(--sub); margin-top:4px;">Linear / Notion feel — clean, tech-forward</p>
+    </div>
+
+    <!-- Color swatches -->
+    <div class="swatches">
+      <div class="swatch">
+        <div class="swatch-box" style="background:#F8F9FA"></div>
+        <div class="swatch-name">#F8F9FA<br>bg</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#FFFFFF"></div>
+        <div class="swatch-name">#FFFFFF<br>card</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#0F172A"></div>
+        <div class="swatch-name">#0F172A<br>text</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#64748B"></div>
+        <div class="swatch-name">#64748B<br>sub</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#E2E8F0"></div>
+        <div class="swatch-name">#E2E8F0<br>border</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#FF6B2B"></div>
+        <div class="swatch-name">#FF6B2B<br>accent</div>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+      <div class="nav-logo">OAT<span>MOVIT</span></div>
+      <div class="nav-links">
+        <span>แดชบอร์ด</span><span>ลูกค้า</span><span>ออกกำลังกาย</span>
+      </div>
+      <button class="nav-btn">+ เพิ่มโปรแกรม</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card accent-card">
+        <div class="stat-val">24</div>
+        <div class="stat-label">ลูกค้าทั้งหมด</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">8</div>
+        <div class="stat-label">เช็คอินวันนี้</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">3</div>
+        <div class="stat-label">รอรีวิว</div>
+      </div>
+    </div>
+
+    <!-- Client list -->
+    <div class="list-card">
+      <div class="list-header">
+        <span>ลูกค้าล่าสุด</span>
+        <span class="view-all">ดูทั้งหมด →</span>
+      </div>
+      <div class="list-row">
+        <div class="avatar">ส</div>
+        <div>
+          <div class="client-name">สมชาย ใจดี</div>
+          <div class="client-sub">Week 4 · Muscle Gain</div>
+        </div>
+        <div class="badge green">Active</div>
+      </div>
+      <div class="list-row">
+        <div class="avatar">น</div>
+        <div>
+          <div class="client-name">นภา รักสุขภาพ</div>
+          <div class="client-sub">Week 2 · Weight Loss</div>
+        </div>
+        <div class="badge orange">เช็คอินรอ</div>
+      </div>
+      <div class="list-row">
+        <div class="avatar">ก</div>
+        <div>
+          <div class="client-name">กานต์ มีสุข</div>
+          <div class="client-sub">Week 1 · General Fit</div>
+        </div>
+        <div class="badge">ใหม่</div>
+      </div>
+    </div>
+
+    <!-- Workout card (client view) -->
+    <div class="workout-card">
+      <div class="workout-title">วันนี้: Push Day A</div>
+      <div class="workout-sub">4 ท่า · ประมาณ 45 นาที</div>
+      <div class="exercise-row">
+        <div class="ex-num">1</div>
+        <div>
+          <div class="ex-name">Bench Press</div>
+          <div class="ex-detail">เบนช์เพรส</div>
+        </div>
+        <div class="ex-sets">4×8</div>
+      </div>
+      <div class="exercise-row">
+        <div class="ex-num">2</div>
+        <div>
+          <div class="ex-name">Shoulder Press</div>
+          <div class="ex-detail">กดไหล่</div>
+        </div>
+        <div class="ex-sets">3×10</div>
+      </div>
+      <div class="exercise-row">
+        <div class="ex-num">3</div>
+        <div>
+          <div class="ex-name">Tricep Pushdown</div>
+          <div class="ex-detail">กดสายหลัง</div>
+        </div>
+        <div class="ex-sets">3×12</div>
+      </div>
+      <button class="cta-btn">เริ่มเทรน →</button>
+    </div>
+
+    <!-- Bottom nav -->
+    <div class="bottom-nav">
+      <div class="nav-item active"><span class="nav-icon">🏠</span><span>วันนี้</span></div>
+      <div class="nav-item"><span class="nav-icon">📈</span><span>ความคืบหน้า</span></div>
+      <div class="nav-item"><span class="nav-icon">📷</span><span>เช็คอิน</span></div>
+      <div class="nav-item"><span class="nav-icon">💬</span><span>แชท</span></div>
+      <div class="nav-item"><span class="nav-icon">👤</span><span>โปรไฟล์</span></div>
+    </div>
+  </div>
+
+  <!-- ═══ OPTION C ═══ -->
+  <div class="option-c panel">
+    <div>
+      <div class="label-tag">Option C</div>
+      <div class="panel-title">Pure White Ink</div>
+      <p style="font-size:12px; color:var(--sub); margin-top:4px;">Luxury editorial feel — minimal, high-end</p>
+    </div>
+
+    <!-- Color swatches -->
+    <div class="swatches">
+      <div class="swatch">
+        <div class="swatch-box" style="background:#FFFFFF; border:1px solid #ddd"></div>
+        <div class="swatch-name">#FFFFFF<br>bg</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#F7F7F7; border:1px solid #ddd"></div>
+        <div class="swatch-name">#F7F7F7<br>card</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#111111"></div>
+        <div class="swatch-name">#111111<br>text</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#777777"></div>
+        <div class="swatch-name">#777777<br>sub</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#EBEBEB; border:1px solid #ddd"></div>
+        <div class="swatch-name">#EBEBEB<br>border</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#FF6B2B"></div>
+        <div class="swatch-name">#FF6B2B<br>accent</div>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+      <div class="nav-logo">OAT<span>MOVIT</span></div>
+      <div class="nav-links">
+        <span>แดชบอร์ด</span><span>ลูกค้า</span><span>ออกกำลังกาย</span>
+      </div>
+      <button class="nav-btn">+ เพิ่มโปรแกรม</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card accent-card">
+        <div class="stat-val">24</div>
+        <div class="stat-label">ลูกค้าทั้งหมด</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">8</div>
+        <div class="stat-label">เช็คอินวันนี้</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">3</div>
+        <div class="stat-label">รอรีวิว</div>
+      </div>
+    </div>
+
+    <!-- Client list -->
+    <div class="list-card">
+      <div class="list-header">
+        <span>ลูกค้าล่าสุด</span>
+        <span class="view-all">ดูทั้งหมด →</span>
+      </div>
+      <div class="list-row">
+        <div class="avatar">ส</div>
+        <div>
+          <div class="client-name">สมชาย ใจดี</div>
+          <div class="client-sub">Week 4 · Muscle Gain</div>
+        </div>
+        <div class="badge green">Active</div>
+      </div>
+      <div class="list-row">
+        <div class="avatar">น</div>
+        <div>
+          <div class="client-name">นภา รักสุขภาพ</div>
+          <div class="client-sub">Week 2 · Weight Loss</div>
+        </div>
+        <div class="badge orange">เช็คอินรอ</div>
+      </div>
+      <div class="list-row">
+        <div class="avatar">ก</div>
+        <div>
+          <div class="client-name">กานต์ มีสุข</div>
+          <div class="client-sub">Week 1 · General Fit</div>
+        </div>
+        <div class="badge">ใหม่</div>
+      </div>
+    </div>
+
+    <!-- Workout card -->
+    <div class="workout-card">
+      <div class="workout-title">วันนี้: Push Day A</div>
+      <div class="workout-sub">4 ท่า · ประมาณ 45 นาที</div>
+      <div class="exercise-row">
+        <div class="ex-num">1</div>
+        <div>
+          <div class="ex-name">Bench Press</div>
+          <div class="ex-detail">เบนช์เพรส</div>
+        </div>
+        <div class="ex-sets">4×8</div>
+      </div>
+      <div class="exercise-row">
+        <div class="ex-num">2</div>
+        <div>
+          <div class="ex-name">Shoulder Press</div>
+          <div class="ex-detail">กดไหล่</div>
+        </div>
+        <div class="ex-sets">3×10</div>
+      </div>
+      <div class="exercise-row">
+        <div class="ex-num">3</div>
+        <div>
+          <div class="ex-name">Tricep Pushdown</div>
+          <div class="ex-detail">กดสายหลัง</div>
+        </div>
+        <div class="ex-sets">3×12</div>
+      </div>
+      <button class="cta-btn">เริ่มเทรน →</button>
+    </div>
+
+    <!-- Bottom nav -->
+    <div class="bottom-nav">
+      <div class="nav-item active"><span class="nav-icon">🏠</span><span>วันนี้</span></div>
+      <div class="nav-item"><span class="nav-icon">📈</span><span>ความคืบหน้า</span></div>
+      <div class="nav-item"><span class="nav-icon">📷</span><span>เช็คอิน</span></div>
+      <div class="nav-item"><span class="nav-icon">💬</span><span>แชท</span></div>
+      <div class="nav-item"><span class="nav-icon">👤</span><span>โปรไฟล์</span></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

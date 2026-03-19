@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accent Color Compare — Cool Slate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Noto Sans Thai', sans-serif; background: #111; padding: 32px 24px; }
+
+    h1 {
+      font-family: 'Prompt', sans-serif;
+      color: #fff;
+      font-size: 20px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .subtitle { color: #888; font-size: 13px; text-align: center; margin-bottom: 32px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ─── CARD PANEL ─── */
+    .panel {
+      --bg:     #F8F9FA;
+      --card:   #FFFFFF;
+      --text:   #0F172A;
+      --sub:    #64748B;
+      --border: #E2E8F0;
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* accent labels */
+    .accent-tag {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+    .color-dot {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .accent-name {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .accent-hex { font-size: 11px; color: var(--sub); }
+    .accent-feel { font-size: 11px; color: var(--sub); font-style: italic; }
+
+    /* Navbar */
+    .navbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-family: 'Noto Sans Thai', sans-serif;
+      cursor: pointer;
+    }
+
+    /* Stats row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .stat-card.hi {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .stat-val {
+      font-family: 'Prompt', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .stat-card.hi .stat-val { color: #fff; }
+    .stat-label { font-size: 10px; color: var(--sub); margin-top: 2px; }
+    .stat-card.hi .stat-label { color: rgba(255,255,255,0.8); }
+
+    /* Client rows */
+    .list-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .list-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+    }
+    .view-all { color: var(--accent); font-size: 11px; }
+    .list-row {
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .list-row:last-child { border-bottom: none; }
+    .avatar {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: var(--accent-bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .client-name { font-size: 12px; font-weight: 600; color: var(--text); }
+    .client-sub  { font-size: 10px; color: var(--sub); }
+    .badge {
+      margin-left: auto;
+      font-size: 10px; font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+
+    /* Workout mini card */
+    .workout-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .workout-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: 13px; font-weight: 700;
+      color: var(--text); margin-bottom: 10px;
+    }
+    .ex-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .ex-row:last-of-type { border-bottom: none; }
+    .ex-num {
+      width: 20px; height: 20px;
+      border-radius: 5px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-size: 10px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .ex-name { font-size: 12px; color: var(--text); }
+    .ex-sets { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--accent); }
+    .cta-btn {
+      width: 100%;
+      margin-top: 12px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'Noto Sans Thai', sans-serif;
+      cursor: pointer;
+    }
+
+    /* Bottom nav */
+    .bottom-nav {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px 8px;
+      display: flex;
+      justify-content: space-around;
+    }
+    .nav-item {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 2px;
+      font-size: 9px;
+      color: var(--sub);
+    }
+    .nav-item.active { color: var(--accent); }
+    .nav-icon { font-size: 16px; }
+
+    /* ─── INDIVIDUAL ACCENT THEMES ─── */
+
+    /* 1. Indigo */
+    .indigo {
+      --accent:    #6366F1;
+      --accent-bg: #EEF2FF;
+    }
+
+    /* 2. Emerald */
+    .emerald {
+      --accent:    #10B981;
+      --accent-bg: #ECFDF5;
+    }
+
+    /* 3. Sky */
+    .sky {
+      --accent:    #0EA5E9;
+      --accent-bg: #F0F9FF;
+    }
+
+    /* 4. Royal Blue */
+    .royal {
+      --accent:    #2563EB;
+      --accent-bg: #EFF6FF;
+    }
+
+    /* 5. Amber */
+    .amber {
+      --accent:    #D97706;
+      --accent-bg: #FFFBEB;
+    }
+
+    /* 6. Graphite (dark accent, no color) */
+    .graphite {
+      --accent:    #1E293B;
+      --accent-bg: #F1F5F9;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>Cool Slate — Accent Color Options</h1>
+<p class="subtitle">พื้นหลังเหมือนกันทุก option ต่างกันแค่ accent color</p>
+
+<div class="grid">
+
+  <!-- 1. INDIGO -->
+  <div class="panel indigo">
+    <div>
+      <div class="accent-tag">
+        <div class="color-dot"></div>
+        <div>
+          <div class="accent-name">Indigo</div>
+          <div class="accent-hex">#6366F1 · Linear / Figma feel</div>
+        </div>
+      </div>
+      <div class="accent-feel">✦ tech-forward · creative · premium app</div>
+    </div>
+    <div class="navbar">
+      <div class="nav-logo">OAT<span>MOVIT</span></div>
+      <button class="nav-btn">+ เพิ่มโปรแกรม</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card hi"><div class="stat-val">24</div><div class="stat-label">ลูกค้า</div></div>
+      <div class="stat-card"><div class="stat-val">8</div><div class="stat-label">เช็คอิน</div></div>
+      <div class="stat-card"><div class="stat-val">3</div><div class="stat-label">รอรีวิว</div></div>
+    </div>
+    <div class="list-card">
+      <div class="list-header"><span>ลูกค้าล่าสุด</span><span class="view-all">ดูทั้งหมด →</span></div>
+      <div class="list-row">
+        <div class="avatar">ส</div>
+        <div><div class="client-name">สมชาย ใจดี</div><div class="client-sub">Week 4 · Muscle Gain</div></div>
+        <div class="badge">Active</div>
+      </div>
+      <div class="list-row">
+        <div class="avatar">น</div>
+        <div><div class="client-name">นภา รักสุขภาพ</div><div class="client-sub">Week 2 · Weight Loss</div></div>
+        <div class="badge">เช็คอินรอ</div>
+      </div>
+    </div>
+    <div class="workout-card">
+      <div class="workout-title">วันนี้: Push Day A</div>
+      <div class="ex-row"><div class="ex-num">1</div><div class="ex-name">Bench Press</div><div class="ex-sets">4×8</div></div>
+      <div class="ex-row"><div class="ex-num">2</div><div class="ex-name">Shoulder Press</div><div class="ex-sets">3×10</div></div>
+      <div class="ex-row"><div class="ex-num">3</div><div class="ex-name">Tricep Pushdown</div><div class="ex-sets">3×12</div></div>
+      <button class="cta-btn">เริ่มเทรน →</button>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item active"><span class="nav-icon">🏠</span><span>วันนี้</span></div>
+      <div class="nav-item"><span class="nav-icon">📈</span><span>ความคืบหน้า</span></div>
+      <div class="nav-item"><span class="nav-icon">📷</span><span>เช็คอิน</span></div>
+      <div class="nav-item"><span class="nav-icon">💬</span><span>แชท</span></div>
+      <div class="nav-item"><span class="nav-icon">👤</span><span>โปรไฟล์</span></div>
+    </div>
+  </div>
+
+  <!-- 2. EMERALD -->
+  <div class="panel emerald">
+    <div>
+      <div class="accent-tag">
+        <div class="color-dot"></div>
+        <div>
+          <div class="accent-name">Emerald</div>
+          <div class="accent-hex">#10B981 · Whoop / Strava feel</div>
+        </div>
+      </div>
+      <div class="accent-feel">✦ vitality · health · progress</div>
+    </div>
+    <div class="navbar">
+      <div class="nav-logo">OAT<span>MOVIT</span></div>
+      <button class="nav-btn">+ เพิ่มโปรแกรม</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card hi"><div class="stat-val">24</div><div class="stat-label">ลูกค้า</div></div>
+      <div class="stat-card"><div class="stat-val">8</div><div class="stat-label">เช็คอิน</div></div>
+      <div class="stat-card"><div class="stat-val">3</div><div class="stat-label">รอรีวิว</div></div>
+    </div>
+    <div class="list-card">
+      <div class="list-header"><span>ลูกค้าล่าสุด</span><span class="view-all">ดูทั้งหมด →</span></div>
+      <div class="list-row">
+        <div class="avatar">ส</div>
+        <div><div class="client-name">สมชาย ใจดี</div><div class="client-sub">Week 4 · Muscle Gain</div></div>
+        <div class="badge">Active</div>
+      </div>
+      <div class="list-row">
+        <div class="avatar">น</div>
+        <div><div class="client-name">นภา รักสุขภาพ</div><div class="client-sub">Week 2 · Weight Loss</div></div>
+        <div class="badge">เช็คอินรอ</div>
+      </div>
+    </div>
+    <div class="workout-card">
+      <div class="workout-title">วันนี้: Push Day A</div>
+      <div class="ex-row"><div class="ex-num">1</div><div class="ex-name">Bench Press</div><div class="ex-sets">4×8</div></div>
+      <div class="ex-row"><div class="ex-num">2</div><div class="ex-name">Shoulder Press</div><div class="ex-sets">3×10</div></div>
+      <div class="ex-row"><div class="ex-num">3</div><div class="ex-name">Tricep Pushdown</div><div class="ex-sets">3×12</div></div>
+      <button class="cta-btn">เริ่มเทรน →</button>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item active"><span class="nav-icon">🏠</span><span>วันนี้</span></div>
+      <div class="nav-item"><span class="nav-icon">📈</span><span>ความคืบหน้า</span></div>
+      <div class="nav-item"><span class="nav-icon">📷</span><span>เช็คอิน</span></div>
+      <div class="nav-item"><span class="nav-icon">💬</span><span>แชท</span></div>
+      <div class="nav-item"><span class="nav-icon">👤</span><span>โปรไฟล์</span></div>
+    </div>
+  </div>
+
+  <!-- 3. SKY -->
+  <div class="panel sky">
+    <div>
+      <div class="accent-tag">
+        <div class="color-dot"></div>
+        <div>
+          <div class="accent-name">Sky Blue</div>
+          <div class="accent-hex">#0EA5E9 · health app feel</div>
+        </div>
+      </div>
+      <div class="accent-feel">✦ fresh · airy · wellness</div>
+    </div>
+    <div class="navbar">
+      <div class="nav-logo">OAT<span>MOVIT</span></div>
+      <button class="nav-btn">+ เพิ่มโปรแกรม</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card hi"><div class="stat-val">24</div><div class="stat-label">ลูกค้า</div></div>
+      <div class="stat-card"><div class="stat-val">8</div><div class="stat-label">เช็คอิน</div></div>
+      <div class="stat-card"><div class="stat-val">3</div><div class="stat-label">รอรีวิว</div></div>
+    </div>
+    <div class="list-card">
+      <div class="list-header"><span>ลูกค้าล่าสุด</span><span class="view-all">ดูทั้งหมด →</span></div>
+      <div class="list-row">
+        <div class="avatar">ส</div>
+        <div><div class="client-name">สมชาย ใจดี</div><div class="client-sub">Week 4 · Muscle Gain</div></div>
+        <div class="badge">Active</div>
+      </div>
+      <div class="list-row">
+        <div class="avatar">น</div>
+        <div><div class="client-name">นภา รักสุขภาพ</div><div class="client-sub">Week 2 · Weight Loss</div></div>
+        <div class="badge">เช็คอินรอ</div>
+      </div>
+    </div>
+    <div class="workout-card">
+      <div class="workout-title">วันนี้: Push Day A</div>
+      <div class="ex-row"><div class="ex-num">1</div><div class="ex-name">Bench Press</div><div class="ex-sets">4×8</div></div>
+      <div class="ex-row"><div class="ex-num">2</div><div class="ex-name">Shoulder Press</div><div class="ex-sets">3×10</div></div>
+      <div class="ex-row"><div class="ex-num">3</div><div class="ex-name">Tricep Pushdown</div><div class="ex-sets">3×12</div></div>
+      <button class="cta-btn">เริ่มเทรน →</button>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item active"><span class="nav-icon">🏠</span><span>วันนี้</span></div>
+      <div class="nav-item"><span class="nav-icon">📈</span><span>ความคืบหน้า</span></div>
+      <div class="nav-item"><span class="nav-icon">📷</span><span>เช็คอิน</span></div>
+      <div class="nav-item"><span class="nav-icon">💬</span><span>แชท</span></div>
+      <div class="nav-item"><span class="nav-icon">👤</span><span>โปรไฟล์</span></div>
+    </div>
+  </div>
+
+  <!-- 4. ROYAL BLUE -->
+  <div class="panel royal">
+    <div>
+      <div class="accent-tag">
+        <div class="color-dot"></div>
+        <div>
+          <div class="accent-name">Royal Blue</div>
+          <div class="accent-hex">#2563EB · Stripe / enterprise feel</div>
+        </div>
+      </div>
+      <div class="accent-feel">✦ trustworthy · professional · solid</div>
+    </div>
+    <div class="navbar">
+      <div class="nav-logo">OAT<span>MOVIT</span></div>
+      <button class="nav-btn">+ เพิ่มโปรแกรม</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card hi"><div class="stat-val">24</div><div class="stat-label">ลูกค้า</div></div>
+      <div class="stat-card"><div class="stat-val">8</div><div class="stat-label">เช็คอิน</div></div>
+      <div class="stat-card"><div class="stat-val">3</div><div class="stat-label">รอรีวิว</div></div>
+    </div>
+    <div class="list-card">
+      <div class="list-header"><span>ลูกค้าล่าสุด</span><span class="view-all">ดูทั้งหมด →</span></div>
+      <div class="list-row">
+        <div class="avatar">ส</div>
+        <div><div class="client-name">สมชาย ใจดี</div><div class="client-sub">Week 4 · Muscle Gain</div></div>
+        <div class="badge">Active</div>
+      </div>
+      <div class="list-row">
+        <div class="avatar">น</div>
+        <div><div class="client-name">นภา รักสุขภาพ</div><div class="client-sub">Week 2 · Weight Loss</div></div>
+        <div class="badge">เช็คอินรอ</div>
+      </div>
+    </div>
+    <div class="workout-card">
+      <div class="workout-title">วันนี้: Push Day A</div>
+      <div class="ex-row"><div class="ex-num">1</div><div class="ex-name">Bench Press</div><div class="ex-sets">4×8</div></div>
+      <div class="ex-row"><div class="ex-num">2</div><div class="ex-name">Shoulder Press</div><div class="ex-sets">3×10</div></div>
+      <div class="ex-row"><div class="ex-num">3</div><div class="ex-name">Tricep Pushdown</div><div class="ex-sets">3×12</div></div>
+      <button class="cta-btn">เริ่มเทรน →</button>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item active"><span class="nav-icon">🏠</span><span>วันนี้</span></div>
+      <div class="nav-item"><span class="nav-icon">📈</span><span>ความคืบหน้า</span></div>
+      <div class="nav-item"><span class="nav-icon">📷</span><span>เช็คอิน</span></div>
+      <div class="nav-item"><span class="nav-icon">💬</span><span>แชท</span></div>
+      <div class="nav-item"><span class="nav-icon">👤</span><span>โปรไฟล์</span></div>
+    </div>
+  </div>
+
+  <!-- 5. AMBER -->
+  <div class="panel amber">
+    <div>
+      <div class="accent-tag">
+        <div class="color-dot"></div>
+        <div>
+          <div class="accent-name">Amber / Gold</div>
+          <div class="accent-hex">#D97706 · luxury warm feel</div>
+        </div>
+      </div>
+      <div class="accent-feel">✦ warm premium · luxury · refined</div>
+    </div>
+    <div class="navbar">
+      <div class="nav-logo">OAT<span>MOVIT</span></div>
+      <button class="nav-btn">+ เพิ่มโปรแกรม</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card hi"><div class="stat-val">24</div><div class="stat-label">ลูกค้า</div></div>
+      <div class="stat-card"><div class="stat-val">8</div><div class="stat-label">เช็คอิน</div></div>
+      <div class="stat-card"><div class="stat-val">3</div><div class="stat-label">รอรีวิว</div></div>
+    </div>
+    <div class="list-card">
+      <div class="list-header"><span>ลูกค้าล่าสุด</span><span class="view-all">ดูทั้งหมด →</span></div>
+      <div class="list-row">
+        <div class="avatar">ส</div>
+        <div><div class="client-name">สมชาย ใจดี</div><div class="client-sub">Week 4 · Muscle Gain</div></div>
+        <div class="badge">Active</div>
+      </div>
+      <div class="list-row">
+        <div class="avatar">น</div>
+        <div><div class="client-name">นภา รักสุขภาพ</div><div class="client-sub">Week 2 · Weight Loss</div></div>
+        <div class="badge">เช็คอินรอ</div>
+      </div>
+    </div>
+    <div class="workout-card">
+      <div class="workout-title">วันนี้: Push Day A</div>
+      <div class="ex-row"><div class="ex-num">1</div><div class="ex-name">Bench Press</div><div class="ex-sets">4×8</div></div>
+      <div class="ex-row"><div class="ex-num">2</div><div class="ex-name">Shoulder Press</div><div class="ex-sets">3×10</div></div>
+      <div class="ex-row"><div class="ex-num">3</div><div class="ex-name">Tricep Pushdown</div><div class="ex-sets">3×12</div></div>
+      <button class="cta-btn">เริ่มเทรน →</button>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item active"><span class="nav-icon">🏠</span><span>วันนี้</span></div>
+      <div class="nav-item"><span class="nav-icon">📈</span><span>ความคืบหน้า</span></div>
+      <div class="nav-item"><span class="nav-icon">📷</span><span>เช็คอิน</span></div>
+      <div class="nav-item"><span class="nav-icon">💬</span><span>แชท</span></div>
+      <div class="nav-item"><span class="nav-icon">👤</span><span>โปรไฟล์</span></div>
+    </div>
+  </div>
+
+  <!-- 6. GRAPHITE -->
+  <div class="panel graphite">
+    <div>
+      <div class="accent-tag">
+        <div class="color-dot" style="border: 1px solid #CBD5E1"></div>
+        <div>
+          <div class="accent-name">Graphite</div>
+          <div class="accent-hex">#1E293B · Apple / Notion minimal</div>
+        </div>
+      </div>
+      <div class="accent-feel">✦ ultra-minimal · silent luxury · no-color</div>
+    </div>
+    <div class="navbar">
+      <div class="nav-logo">OAT<span>MOVIT</span></div>
+      <button class="nav-btn" style="background:#1E293B">+ เพิ่มโปรแกรม</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card hi"><div class="stat-val">24</div><div class="stat-label">ลูกค้า</div></div>
+      <div class="stat-card"><div class="stat-val">8</div><div class="stat-label">เช็คอิน</div></div>
+      <div class="stat-card"><div class="stat-val">3</div><div class="stat-label">รอรีวิว</div></div>
+    </div>
+    <div class="list-card">
+      <div class="list-header"><span>ลูกค้าล่าสุด</span><span class="view-all">ดูทั้งหมด →</span></div>
+      <div class="list-row">
+        <div class="avatar">ส</div>
+        <div><div class="client-name">สมชาย ใจดี</div><div class="client-sub">Week 4 · Muscle Gain</div></div>
+        <div class="badge">Active</div>
+      </div>
+      <div class="list-row">
+        <div class="avatar">น</div>
+        <div><div class="client-name">นภา รักสุขภาพ</div><div class="client-sub">Week 2 · Weight Loss</div></div>
+        <div class="badge">เช็คอินรอ</div>
+      </div>
+    </div>
+    <div class="workout-card">
+      <div class="workout-title">วันนี้: Push Day A</div>
+      <div class="ex-row"><div class="ex-num">1</div><div class="ex-name">Bench Press</div><div class="ex-sets">4×8</div></div>
+      <div class="ex-row"><div class="ex-num">2</div><div class="ex-name">Shoulder Press</div><div class="ex-sets">3×10</div></div>
+      <div class="ex-row"><div class="ex-num">3</div><div class="ex-name">Tricep Pushdown</div><div class="ex-sets">3×12</div></div>
+      <button class="cta-btn" style="background:#1E293B">เริ่มเทรน →</button>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item active"><span class="nav-icon">🏠</span><span>วันนี้</span></div>
+      <div class="nav-item"><span class="nav-icon">📈</span><span>ความคืบหน้า</span></div>
+      <div class="nav-item"><span class="nav-icon">📷</span><span>เช็คอิน</span></div>
+      <div class="nav-item"><span class="nav-icon">💬</span><span>แชท</span></div>
+      <div class="nav-item"><span class="nav-icon">👤</span><span>โปรไฟล์</span></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
